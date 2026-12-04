@@ -138,6 +138,7 @@ enable_pkg()    { result "$1" "$(run_adb shell pm enable --user "$2" "$1")" 'new
 
 echo
 echo "${C_HEAD}=== Lexit - Alexa tablet cleanup ===${C_OFF}"
+echo "${C_DIM}Not affiliated with Amazon. Use at your own risk - see the Legal notice in README.md.${C_OFF}"
 [ "$DRYRUN" -eq 1 ] && echo "${C_SKIP}Dry run: nothing will be changed.${C_OFF}"
 
 if ! command -v adb >/dev/null 2>&1; then

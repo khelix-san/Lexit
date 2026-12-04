@@ -147,6 +147,7 @@ function Enable-Pkg($pkg, $user) {
 
 Write-Host ''
 Write-Host '=== Lexit - Alexa tablet cleanup ===' -ForegroundColor Cyan
+Write-Host 'Not affiliated with Amazon. Use at your own risk - see the Legal notice in README.md.' -ForegroundColor DarkGray
 if ($DryRun) { Write-Host 'Dry run: nothing will be changed.' -ForegroundColor Yellow }
 
 if (-not (Get-Command adb -ErrorAction SilentlyContinue)) {

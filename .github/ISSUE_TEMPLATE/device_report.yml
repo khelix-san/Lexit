@@ -1,0 +1,34 @@
+name: Device report
+description: Tell us whether Lexit works on your Alexa tablet
+labels: [device-report]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Tablet model
+      description: Output of `adb shell getprop ro.product.model`
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+      description: Output of `adb shell getprop ro.build.version.release`
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Everything worked
+        - Worked, but some packages were skipped or failed
+        - Lock screen ads are still there
+        - Something broke (please describe)
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Script output
+      render: shell

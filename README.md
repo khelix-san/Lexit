@@ -2,6 +2,8 @@
 
 **Exit the Alexa clutter.** A script that debloats **Amazon Alexa tablets** and removes the **lock screen ads** using ADB, from **Windows, macOS or Linux**. No root, no unlocked bootloader, and every change can be undone.
 
+> **Not affiliated with, endorsed by or sponsored by Amazon.** Amazon, Alexa, Fire, Kindle and Prime Video are trademarks of Amazon.com, Inc. or its affiliates. Other names belong to their respective owners. They are used here only to identify compatible devices and apps.
+
 ## Files
 
 | File | Platform |
@@ -229,3 +231,30 @@ adb shell settings put global com.amazon.systemui.kso.mode 0
 | `more than one device` | Unplug the cable or use `-Serial` / `--serial` |
 | `running scripts is disabled` (Windows) | Run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` first |
 | Can't type after the script | `adb shell pm enable --user 10 com.amazon.firekeyboard` |
+
+---
+
+## Before you report a problem
+
+Please [open an issue](../../issues/new/choose) and include:
+
+- the tablet model (`adb shell getprop ro.product.model`) and Android version (`adb shell getprop ro.build.version.release`),
+- your OS (Windows / macOS / Linux),
+- the full output of the script, ideally a `-DryRun` / `--dry-run` first.
+
+Reports from other Alexa tablets are welcome. They're how the supported-devices table grows.
+
+---
+
+## Legal notice
+
+- **What Lexit is.** Lexit only runs standard Android Debug Bridge (ADB) commands that Android provides to every device owner: disabling or uninstalling apps for the current user, and changing system settings. It does not root the device, unlock the bootloader, modify system partitions, bypass any security or copy-protection mechanism, or contain any Amazon code, firmware or assets.
+- **Ad-supported devices.** Devices sold "with Special Offers" are cheaper because they show ads. Turning those ads off with this tool may conflict with Amazon's device terms. **The official way is to remove Special Offers from your Amazon account for a one-time fee**, and if you want to be fully within the terms, that's what you should do. You are responsible for how you use Lexit on your own device.
+- **Updates and services.** Amazon can re-enable packages or settings with any software update, and may restrict its services on modified devices. Lexit does not touch account, identity or update components.
+- **Warranty.** Before sending the device for repair or support, run `-Revert` / `--revert` and reboot, so the device is in its stock configuration.
+- **No warranty.** Lexit is provided "as is", without warranty of any kind. See [LICENSE](LICENSE). The authors are not liable for any damage, data loss, or loss of service resulting from its use.
+- **Takedown / contact.** If you are a rights holder and have a concern about this repository, please open an issue and it will be addressed promptly.
+
+## License
+
+[MIT](LICENSE)

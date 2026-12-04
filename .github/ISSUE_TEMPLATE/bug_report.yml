@@ -1,0 +1,38 @@
+name: Bug report
+description: Something went wrong while running Lexit
+labels: [bug]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Tablet model
+      description: Output of `adb shell getprop ro.product.model`
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+      description: Output of `adb shell getprop ro.build.version.release`
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Computer OS
+      options: [Windows, macOS, Linux]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you expected, and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Script output
+      description: Paste the full output (a dry run is fine).
+      render: shell
