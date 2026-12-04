@@ -12,6 +12,7 @@
 #   ./lexit.sh --dry-run    print the commands without running them
 #   ./lexit.sh --revert     undo everything
 #   ./lexit.sh --serial X   target a specific device (serial or IP:port)
+#   ./lexit.sh --version    print the version
 #
 # Compatible with the bash 3.2 that ships with macOS.
 
@@ -73,6 +74,8 @@ AD_SETTINGS=(
 
 # ---------------------------------------------------------------- arguments
 
+LEXIT_VERSION="0.3.0"
+
 REVERT=0; EXTRA=0; DRYRUN=0; SERIAL=""
 
 while [ $# -gt 0 ]; do
@@ -81,7 +84,8 @@ while [ $# -gt 0 ]; do
         --extra)   EXTRA=1 ;;
         --dry-run) DRYRUN=1 ;;
         --serial)  shift; SERIAL="${1:-}" ;;
-        -h|--help) sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        --version) echo "Lexit $LEXIT_VERSION"; exit 0 ;;
+        -h|--help) sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) echo "Unknown option: $1 (see --help)"; exit 1 ;;
     esac
     shift
@@ -137,7 +141,7 @@ enable_pkg()    { result "$1" "$(run_adb shell pm enable --user "$2" "$1")" 'new
 # ---------------------------------------------------------------- pre-flight
 
 echo
-echo "${C_HEAD}=== Lexit - Alexa tablet cleanup ===${C_OFF}"
+echo "${C_HEAD}=== Lexit $LEXIT_VERSION - Alexa tablet cleanup ===${C_OFF}"
 echo "${C_DIM}Not affiliated with Amazon. Use at your own risk - see the Legal notice in README.md.${C_OFF}"
 [ "$DRYRUN" -eq 1 ] && echo "${C_SKIP}Dry run: nothing will be changed.${C_OFF}"
 

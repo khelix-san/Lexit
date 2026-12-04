@@ -21,6 +21,9 @@
 .PARAMETER DryRun
     Print the commands without running them.
 
+.PARAMETER Version
+    Print the Lexit version and exit.
+
 .PARAMETER Serial
     ADB serial or IP:port of the tablet, if more than one device is connected.
 
@@ -36,8 +39,13 @@ param(
     [switch]$Revert,
     [switch]$Extra,
     [switch]$DryRun,
-    [string]$Serial
+    [string]$Serial,
+    [switch]$Version
 )
+
+$LexitVersion = '0.3.0'
+
+if ($Version) { Write-Host "Lexit $LexitVersion"; exit 0 }
 
 # 'Continue': with 'Stop', Windows PowerShell 5.1 throws on any adb stderr output.
 $ErrorActionPreference = 'Continue'
@@ -146,7 +154,7 @@ function Enable-Pkg($pkg, $user) {
 # ---------------------------------------------------------------- pre-flight
 
 Write-Host ''
-Write-Host '=== Lexit - Alexa tablet cleanup ===' -ForegroundColor Cyan
+Write-Host "=== Lexit $LexitVersion - Alexa tablet cleanup ===" -ForegroundColor Cyan
 Write-Host 'Not affiliated with Amazon. Use at your own risk - see the Legal notice in README.md.' -ForegroundColor DarkGray
 if ($DryRun) { Write-Host 'Dry run: nothing will be changed.' -ForegroundColor Yellow }
 

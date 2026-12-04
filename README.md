@@ -1,5 +1,7 @@
 # Lexit
 
+![version](https://img.shields.io/github/v/tag/khelix-san/Lexit?label=version&sort=semver) ![license](https://img.shields.io/github/license/khelix-san/Lexit)
+
 **Exit the Alexa clutter.** A script that debloats **Amazon Alexa tablets** and removes the **lock screen ads** using ADB, from **Windows, macOS or Linux**. No root, no unlocked bootloader, and every change can be undone.
 
 > **Not affiliated with, endorsed by or sponsored by Amazon.** Amazon, Alexa, Fire, Kindle and Prime Video are trademarks of Amazon.com, Inc. or its affiliates. Other names belong to their respective owners. They are used here only to identify compatible devices and apps.
@@ -11,7 +13,7 @@
 | `Lexit.ps1` | Windows (PowerShell 5.1 or 7) |
 | `lexit.sh` | macOS and Linux (bash 3.2+) |
 
-Both scripts do exactly the same thing and take the same options.
+Both scripts do exactly the same thing and take the same options. See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
 ## Supported devices
 
@@ -203,6 +205,18 @@ adb shell pm enable --user 10 com.amazon.kindle.kso                # re-enable a
 
 ---
 
+## Set your own lock screen wallpaper
+
+On ad-supported devices the lock screen wallpaper option in **Settings** stays greyed out, even after Lexit has turned the ads off. Set the wallpaper with an app instead:
+
+1. Install **Wallpaper & style** by Google from the Play Store. The Italian Play Store calls it **Sfondi**.
+2. Pick your image and choose **Lock screen**, or **Home and lock screen**.
+3. Lock the tablet to check.
+
+**Google Photos** works too: open the image → ⋮ → **Use as** → **Wallpaper**. Lexit must have been run first, otherwise the Alexa/ad layer is drawn on top of your wallpaper.
+
+---
+
 ## If the lock screen ads come back
 
 A system update or an Amazon service may reset the settings. Run the script again, or just:
@@ -231,6 +245,23 @@ adb shell settings put global com.amazon.systemui.kso.mode 0
 | `more than one device` | Unplug the cable or use `-Serial` / `--serial` |
 | `running scripts is disabled` (Windows) | Run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` first |
 | Can't type after the script | `adb shell pm enable --user 10 com.amazon.firekeyboard` |
+| Lock screen wallpaper can't be changed in Settings | Expected on ad-supported devices. Use the Wallpaper & style app (see above) |
+| "Tap to finish setting up your device" notification appears after a reboot | See [Setup notification comes back](#setup-notification-comes-back) below |
+
+### Setup notification comes back
+
+After running Lexit and rebooting, a **"Tap to finish setting up your device"** notification may appear, even though setup was already completed. Tapping it starts the "copy apps and data from another device" flow again.
+
+What worked on the tested Alexa Tablet 8:
+
+1. Tap the notification to open the setup flow.
+2. When it asks you to choose a **Wi-Fi network**, tap **Continue setup offline**. This disconnects the Wi-Fi for a moment.
+3. Reconnect to your Wi-Fi.
+4. The flow then asks you to choose a **default browser**. Pick one, and setup completes.
+
+The notification did not come back after that. No package had to be re-enabled.
+
+> **Your mileage may vary.** This worked in one case and may not apply to every device or firmware. If it doesn't work for you, or you find another way, please [open an issue](../../issues/new/choose).
 
 ---
 
@@ -240,6 +271,7 @@ Please [open an issue](../../issues/new/choose) and include:
 
 - the tablet model (`adb shell getprop ro.product.model`) and Android version (`adb shell getprop ro.build.version.release`),
 - your OS (Windows / macOS / Linux),
+- the Lexit version (`-Version` / `--version`),
 - the full output of the script, ideally a `-DryRun` / `--dry-run` first.
 
 Reports from other Alexa tablets are welcome. They're how the supported-devices table grows.
